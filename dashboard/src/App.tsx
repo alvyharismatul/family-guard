@@ -30,6 +30,18 @@ export default function App() {
    return ()=>subscription.unsubscribe();
  },[]);
 
+ useEffect(() => {
+   if (!supabase || !session) return;
+   let active = true;
+   supabase.from('families').select('id,name').order('created_at',{ascending:true}).limit(1).maybeSingle()
+     .then(({data,error}) => {
+       if (!active) return;
+       if (data) { setFamilyId(data.id); setFamilyName(data.name); }
+       if (error) setMessage(error.message);
+     });
+   return () => { active = false; };
+ }, [session?.user.id]);
+
  async function authenticate(e:import('react').FormEvent) {
    e.preventDefault(); if(!supabase) return;
    setBusy(true);setMessage('');
