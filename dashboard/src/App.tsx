@@ -30,7 +30,7 @@ export default function App() {
    return ()=>subscription.unsubscribe();
  },[]);
 
- async function authenticate(e:React.FormEvent) {
+ async function authenticate(e:import('react').FormEvent) {
    e.preventDefault(); if(!supabase) return;
    setBusy(true);setMessage('');
    const result = mode==='signup'
@@ -41,7 +41,7 @@ export default function App() {
    else if(mode==='signup' && !result.data.session) setMessage('Periksa email untuk konfirmasi akun, lalu masuk.');
    else setMessage('Berhasil masuk.');
  }
- async function createFamily(e:React.FormEvent) {
+ async function createFamily(e:import('react').FormEvent) {
    e.preventDefault(); if(!supabase) return;
    setBusy(true);setMessage('');
    const {data,error}=await supabase.rpc('create_family',{p_name:familyName});
